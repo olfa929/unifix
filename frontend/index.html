@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191b30">
+  <meta name="description" content="UniFix : signalez et suivez les problèmes de maintenance des salles et équipements de l’Institut Supérieur des Technologies Médicales de Tunis (ISTMT).">
+  <title>UniFix · ISTMT maintenance</title>
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dialogs.css">
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to workspace</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" id="brand" href="/" aria-label="UniFix home">
+        <img src="/symbol.png" width="40" height="40" alt=""><strong>Uni<span>Fix</span></strong>
+      </a>
+      <nav id="navigation" aria-label="Workspace"></nav>
+      <div id="account" class="account"></div>
+      <label class="language-picker"><span class="visually-hidden">Language</span><select id="language"></select></label>
+    </div>
+  </header>
+  <div id="offline-banner" class="offline-banner" role="status" hidden></div>
+  <main id="main" tabindex="-1">
+    <section class="gate loading" aria-label="Loading workspace"><span class="spinner"></span><h1>UniFix</h1><p>…</p></section>
+  </main>
+  <footer class="institution"><span lang="fr">Institut Supérieur des Technologies Médicales de Tunis</span><a href="https://istmt.rnu.tn" rel="external">istmt.rnu.tn</a></footer>
+  <div id="announcement" class="visually-hidden" aria-live="polite"></div>
+  <noscript>Activez JavaScript pour ouvrir UniFix. · Enable JavaScript to open UniFix.</noscript>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

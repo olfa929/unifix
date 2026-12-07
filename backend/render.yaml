@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: unifix-istmt-api
+    runtime: docker
+    repo: https://github.com/Devil-506/unifix-api
+    branch: main
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: node src/server.mjs
+    healthCheckPath: /health/ready
+    envVars:
+      - key: FRONTEND_ORIGIN
+        value: https://unifix-istmt-web.onrender.com
+      - key: DATABASE_SCHEMA
+        value: unifix
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: MAIL_PROVIDER
+        sync: false
+      - key: MAIL_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false

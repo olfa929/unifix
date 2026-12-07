@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: unifix-istmt-web
+    runtime: static
+    repo: https://github.com/Devil-506/unifix-web
+    branch: main
+    buildCommand: npm run build:static
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /api/v1/*
+        destination: https://unifix-istmt-api.onrender.com/api/v1/*
+      - type: rewrite
+        source: /login
+        destination: /index.html
+      - type: rewrite
+        source: /activate
+        destination: /index.html
+      - type: rewrite
+        source: /reset
+        destination: /index.html
+      - type: rewrite
+        source: /admin
+        destination: /index.html
+      - type: rewrite
+        source: /professor
+        destination: /index.html
+      - type: rewrite
+        source: /student
+        destination: /index.html
+      - type: rewrite
+        source: /technician
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /api/v1/*
+        name: Cache-Control
+        value: private, no-store
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache

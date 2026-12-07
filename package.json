@@ -1,0 +1,14 @@
+{
+  "name": "unifix",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node frontend/scripts/build.mjs --same-origin",
+    "migrate": "node --env-file-if-exists=backend/.env backend/scripts/migrate.mjs",
+    "admin": "node --env-file-if-exists=backend/.env backend/scripts/admin.mjs",
+    "test": "cd backend && npm test"
+  },
+  "dependencies": { "pg": "^8.16.3" }
+}
