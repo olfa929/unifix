@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UniFix</string>
+    <string name="choose_photo">Ajouter une photo</string>
+    <string name="offline_title">Pas de connexion</string>
+    <string name="offline_text">UniFix a besoin d’Internet pour charger vos signalements. Vérifiez votre connexion puis réessayez.</string>
+    <string name="retry">Réessayer</string>
+    <string name="download_in_browser">Les registres CSV se téléchargent depuis le site web UniFix dans votre navigateur.</string>
+</resources>

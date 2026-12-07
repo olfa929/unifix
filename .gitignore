@@ -8,3 +8,7 @@ dist/
 
 .vercel
 .env*
+android/build/
+*.jks
+*.keystore
+keystore-password.txt
