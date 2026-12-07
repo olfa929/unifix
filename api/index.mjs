@@ -19,6 +19,13 @@ function init() {
 }
 
 export default function unifixApi(req, res) {
-  handler ??= init();
+  try {
+    handler ??= init();
+  } catch (error) {
+    // Configuration problems (missing DATABASE_URL, wrong origin) get a clear answer instead of a crash.
+    console.error('UniFix API configuration error:', error.message);
+    res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ error: 'UniFix is not configured yet: ' + error.message }));
+  }
   return handler(req, res);
 }
